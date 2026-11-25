@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photos | ATAC Lab</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside id="sidebar"></aside>
+<main>
+  <div class="wrap">
+    <div class="crumb">HOME › Board › Photos</div>
+    <h1 class="page">Photos</h1>
+    <p class="lead">연구실의 공간, 행사, 일상을 사진으로 기록합니다.</p>
+    <div class="agrid" id="ag"></div>
+    <div id="albums"></div>
+    <div class="lightbox" id="lb"><img alt=""><span class="lbcap"></span><button type="button" aria-label="닫기">✕</button></div>
+  </div>
+</main>
+<footer id="footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+var noticeById = {}; NOTICES.forEach(function(n){ noticeById[n.id]=n; });
+document.getElementById("ag").innerHTML = ALBUMS.map(function(a){
+  return '<a class="acard" href="#'+a.id+'"><div class="aimg"><img src="'+a.photos[0]+'" alt="'+a.t+'"><span class="acount">'+a.photos.length+'장</span></div><div class="abody"><h3>'+a.t+'</h3><span>'+a.d+'</span></div></a>';
+}).join('');
+document.getElementById("albums").innerHTML = ALBUMS.map(function(a){
+  var n = a.notice && noticeById[a.notice];
+  return '<section class="album" id="'+a.id+'"><h2 class="sec">'+a.t+' · '+a.d+'</h2>'
+    + (n ? '<p class="alead">'+n.body+' <a href="notice.html#'+n.id+'">공지 보기 &rarr;</a></p>' : '')
+    + '<div class="pgallery">'+a.photos.map(function(p,i){return '<figure><img src="'+p+'" alt="'+(a.captions&&a.captions[i]||a.t)+'" data-cap="'+(a.captions&&a.captions[i]||'')+'"><figcaption>'+(a.captions&&a.captions[i]||'')+'</figcaption></figure>';}).join('')+'</div></section>';
+}).join('');
+var lb = document.getElementById("lb");
+document.getElementById("albums").addEventListener("click", function(e){
+  if (e.target.tagName!=="IMG") return; lb.querySelector("img").src = e.target.src; lb.querySelector(".lbcap").textContent = e.target.getAttribute("data-cap"); lb.classList.add("on");
+});
+lb.addEventListener("click", function(){ lb.classList.remove("on"); });
+if (location.hash){ var el=document.querySelector(location.hash); if(el) el.scrollIntoView(); }
+</script>
+</body>
+</html>

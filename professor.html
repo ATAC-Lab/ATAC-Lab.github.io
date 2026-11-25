@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Professor | ATAC Lab</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside id="sidebar"></aside>
+<main>
+  <div class="wrap">
+    <div class="crumb">HOME › People › Professor</div>
+    <h1 class="page">Professor</h1>
+    <p class="lead">&nbsp;</p>
+
+    <div class="prof">
+      <!-- assets/img/professor.jpg 파일이 있으면 자동으로 사진이 보이고, 없으면 KK 글자가 보입니다 -->
+      <img src="assets/img/professor.jpg" alt="김경남 교수" class="photo" onerror="this.outerHTML='<div class=&quot;photo&quot;>KK</div>'">
+      <div>
+        <div class="pos">ASSISTANT PROFESSOR</div>
+        <h2>김경남<small>Kyeongnam Kim, Ph.D.</small></h2>
+        <dl>
+          <dt>소속</dt><dd>경북대학교 농업생명과학대학 응용생명과학부</dd>
+          <dt>전공</dt><dd>Toxicology, Analytical Chemistry</dd>
+          <dt>E-mail</dt><dd><a href="mailto:kn1188@knu.ac.kr">kn1188@knu.ac.kr</a></dd>
+          <dt>Office</dt><dd>농업생명과학대학 1호관 208호</dd>
+          <dt>Links</dt><dd><a href="https://scholar.google.com/citations?user=t1KDNnUAAAAJ" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://www.researchgate.net/profile/Kyeongnam-Kim" target="_blank" rel="noopener">ResearchGate</a></dd>
+        </dl>
+        <div class="kw"><span>Toxicology</span><span>Plant quarantine</span><span>Analytical chemistry</span><span>VOCs</span><span>Diagnostics</span></div>
+        <p style="margin:20px 0 0;color:var(--ink2)">경북대학교 응용생명과학부 조교수입니다. 미국 하와이 USDA-ARS에서 박사후연구원으로 연구했으며, 식물검역용 훈증제의 효과와 독성 기작, 농업·환경 시료의 기기분석을 연구해 왔습니다. 앞으로 독성학과 기기분석학에 생물정보학, AI, 이미지 처리를 결합해 검역, 농업, 환경 문제를 해결하는 연구를 수행하고자 합니다.</p>
+      </div>
+    </div>
+
+    <div class="two">
+      <div>
+        <h2 class="sec">Education</h2>
+        <ul class="timeline">
+          <li><div class="when">2018.09 – 2022.02</div><div class="what">Ph.D., Toxicology</div><div class="where">Department of Applied Biosciences, Kyungpook National University</div></li>
+          <li><div class="when">2016.09 – 2018.08</div><div class="what">M.S., Toxicology</div><div class="where">Department of Applied Biosciences, Kyungpook National University</div></li>
+          <li><div class="when">2011.03 – 2014.08</div><div class="what">B.S., Molecular Biology</div><div class="where">School of Applied Biosciences, Kyungpook National University</div></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="sec">Career</h2>
+        <ul class="timeline">
+          <li class="now"><div class="when">2026.09 – Present</div><div class="what">Assistant Professor</div><div class="where">School of Applied Biosciences, Kyungpook National University</div></li>
+          <li><div class="when">2024.02 – 2026.08</div><div class="what">Postdoctoral Researcher</div><div class="where">USDA-ARS, Daniel K. Inouye U.S. Pacific Basin Agricultural Research Center, Hilo, HI, USA</div></li>
+          <li><div class="when">2023.03 – 2024.01</div><div class="what">Research Professor</div><div class="where">Institute of Quality &amp; Safety Evaluation of Agricultural Product, KNU</div></li>
+          <li><div class="when">2022.09 – 2023.02</div><div class="what">Postdoctoral Researcher</div><div class="where">Institute of Quality &amp; Safety Evaluation of Agricultural Product, KNU</div></li>
+          <li><div class="when">2022.03 – 2023.08</div><div class="what">Postdoctoral Researcher</div><div class="where">Department of Applied Biosciences (BK21 FOUR), KNU</div></li>
+          <li><div class="when">2022.03 – 2023.02</div><div class="what">Lecturer</div><div class="where">School of Applied Biosciences, KNU</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="sec">Selected Publications</h2>
+    <ol class="papers" id="sel"></ol>
+    <p style="margin-top:16px"><a href="publications.html"><b>전체 논문 보기 &rarr;</b></a></p>
+  </div>
+</main>
+<footer id="footer"></footer>
+<script src="assets/papers.js"></script>
+<script src="assets/site.js"></script>
+<script>document.getElementById("sel").innerHTML = PAPERS.filter(function(p){return p.star;}).map(paperHTML).join("");</script>
+</body>
+</html>

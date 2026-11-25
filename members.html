@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Members | ATAC Lab</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside id="sidebar"></aside>
+<main>
+  <div class="wrap">
+    <div class="crumb">HOME › People › Members</div>
+    <h1 class="page">Members</h1>
+    <p class="lead">ATAC Lab과 함께 연구하는 구성원을 소개합니다.</p>
+    <div id="members"></div>
+    <div class="placeholder" style="margin-top:40px">함께 연구할 학부연구생, 석사·박사과정 학생을 모집하고 있습니다. <a href="join.html"><b>Join us &rarr;</b></a></div>
+  </div>
+</main>
+<footer id="footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+var groups = [];
+MEMBERS.forEach(function(m){ if (groups.indexOf(m.group)<0) groups.push(m.group); });
+document.getElementById("members").innerHTML = groups.map(function(g){
+  return '<h2 class="sec">'+g+'</h2><div class="pgrid">' + MEMBERS.filter(function(m){return m.group===g;}).map(function(m){
+    var ini = m.en ? m.en.replace(/^Dr\.\s*/,'').split(' ').map(function(s){return s[0];}).join('') : m.ko.slice(-2);
+    return '<div class="pcard"'+(m.id?' id="'+m.id+'"':'')+'><div class="pphoto"><img src="assets/img/'+m.photo+'" alt="'+m.ko+'" onerror="this.outerHTML=\'<div class=&quot;pph&quot;>'+ini+'</div>\'"></div>'
+      + '<div class="pbody"><div class="prole">'+m.role+'</div>'
+      + '<h3>'+m.ko+'</h3><div class="pen">'+(m.en||'&nbsp;')+'</div>'+(m.degree?'<div class="pdeg">'+m.degree+'</div>':'')
+      + '<div class="ptopic">'+(m.topics.length?m.topics.join(' · '):'<span class="pmute">소개를 준비하고 있습니다.</span>')+'</div>'
+      + (m.researchgate?'<a class="mrg" href="'+m.researchgate+'" target="_blank" rel="noopener">researchgate.profile</a>':'')
+      + '<div class="pfoot">'+(m.since?'<span class="psince">Since '+m.since+'</span>':'') + (m.email?'<a class="pmail" href="mailto:'+m.email+'">'+m.email+'</a>':'')+'</div>'
+      + '</div></div>';
+  }).join('') + '</div>';
+}).join('');
+if (location.hash) { var profile = document.querySelector(location.hash); if (profile) profile.scrollIntoView({block:'center'}); }
+</script>
+</body>
+</html>

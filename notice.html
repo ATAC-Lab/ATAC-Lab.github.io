@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notice | ATAC Lab</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside id="sidebar"></aside>
+<main>
+  <div class="wrap">
+    <div class="crumb">HOME › Board › Notice</div>
+    <h1 class="page">Notice</h1>
+    <p class="lead">ATAC Lab의 소식과 공지사항입니다.</p>
+    <ul class="nboard" id="nb"></ul>
+  </div>
+</main>
+<footer id="footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+var albumById = {}; ALBUMS.forEach(function(a){ albumById[a.id]=a; });
+var list = NOTICES.filter(function(n){return n.pin;}).concat(NOTICES.filter(function(n){return !n.pin;}));
+document.getElementById("nb").innerHTML = list.map(function(n){
+  var al = n.album && albumById[n.album];
+  var thumbs = al ? '<div class="nthumbs">'+al.photos.map(function(p){return '<a href="photos.html#'+al.id+'"><img src="'+p+'" alt="'+al.t+'"></a>';}).join('')+'</div><a class="nlink" href="photos.html#'+al.id+'">사진첩에서 보기 &rarr;</a>' : '';
+  var more = n.link ? '<a class="nlink" href="'+n.link+'">관련 페이지 보기 &rarr;</a>' : '';
+  return '<li id="'+n.id+'" class="nitem'+(n.pin?' pin':'')+'"><button class="nhead" type="button"><span class="ntag">'+(n.pin?'고정':n.tag)+'</span><span class="nt">'+n.t+(al?' <span class="nphoto">사진</span>':'')+'</span><span class="nd">'+n.d+'</span></button>'
+    + '<div class="nbody"><p>'+n.body+'</p>'+thumbs+more+'</div></li>';
+}).join('');
+document.getElementById("nb").addEventListener("click", function(e){
+  var h = e.target.closest(".nhead"); if (!h) return; h.parentNode.classList.toggle("open");
+});
+function openHash(){ var el = location.hash && document.querySelector(location.hash); if (el){ el.classList.add("open"); el.scrollIntoView({block:"center"}); } }
+openHash(); window.addEventListener("hashchange", openHash);
+</script>
+</body>
+</html>

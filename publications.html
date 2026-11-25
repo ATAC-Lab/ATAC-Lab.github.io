@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papers | ATAC Lab</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside id="sidebar"></aside>
+<main>
+  <div class="wrap">
+    <div class="crumb">HOME › Publications › Papers</div>
+    <h1 class="page">Papers</h1>
+    <p class="lead">학술지 논문 목록입니다. 전체 목록은 <a href="https://scholar.google.com/citations?user=t1KDNnUAAAAJ" target="_blank" rel="noopener"><b>Google Scholar</b></a>에서도 볼 수 있습니다.</p>
+    <div class="stats" id="stats"></div>
+    <div class="filters" id="filters"></div>
+    <ol class="papers" id="list"></ol>
+  </div>
+</main>
+<footer id="footer"></footer>
+<script src="assets/papers.js"></script>
+<script src="assets/site.js"></script>
+<script>
+var star = PAPERS.filter(function(p){return p.star;}).length;
+var years = PAPERS.map(function(p){return p.y;});
+document.getElementById("stats").innerHTML =
+  '<div><b>'+PAPERS.length+'</b><span>학술지 논문</span></div>' +
+  '<div><b>'+star+'</b><span>대표 논문</span></div>' +
+  '<div><b>'+Math.min.apply(null,years)+'–'+Math.max.apply(null,years)+'</b><span>게재 연도</span></div>';
+var groups = [["all","전체"],["star","대표 논문"]];
+for (var y=Math.max.apply(null,years); y>=Math.min.apply(null,years); y--) if (years.indexOf(y)>-1) groups.push([String(y), String(y)]);
+var fbox = document.getElementById("filters");
+fbox.innerHTML = groups.map(function(g,i){return '<button data-k="'+g[0]+'" class="'+(i===0?'on':'')+'">'+g[1]+'</button>';}).join("");
+function draw(k){
+  var list = PAPERS.filter(function(p){ return k==="all" || (k==="star"?p.star:String(p.y)===k); });
+  document.getElementById("list").innerHTML = list.map(paperHTML).join("");
+}
+fbox.addEventListener("click", function(e){
+  if (e.target.tagName!=="BUTTON") return;
+  [].forEach.call(fbox.children, function(b){b.classList.toggle("on", b===e.target);});
+  draw(e.target.getAttribute("data-k"));
+});
+draw("all");
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATAC Lab | 응용독성·분석화학 실험실 - 경북대학교</title>
+<meta name="description" content="경북대학교 응용생명과학부 응용독성·분석화학 실험실(ATAC Lab). 분석기기와 생물정보 데이터로 농업/환경의 문제를 해결하는 연구를 합니다.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside id="sidebar"></aside>
+<main>
+  <div class="wrap">
+    <div class="home-head">
+      <div class="kicker">Welcome to Kyeongnam Kim's ATAC Lab</div>
+      <h1>응용독성·분석화학 실험실</h1>
+      <p>Applied Toxicology and Analytical Chemistry Lab.에서는 분석기기와 생물정보 데이터로 농업/환경의 문제를 해결하는 연구를 합니다.</p>
+    </div>
+
+    <div class="rcards" id="rcards"></div>
+
+    <div class="home-bottom">
+      <div>
+        <div class="tabs">
+          <button class="on" data-tab="notice">Notice</button>
+          <button data-tab="picture">Picture</button>
+          <a class="plus" href="notice.html" aria-label="더보기">+</a>
+        </div>
+        <ul class="nlist" id="notice"></ul>
+        <div class="ppics" id="picture" hidden></div>
+      </div>
+      <div>
+        <div class="tiles">
+          <a href="publications.html">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#E60000" stroke-width="2.2" stroke-linejoin="round"><path d="M12 6h17l8 8v28H12z"/><path d="M29 6v8h8"/><path d="M18 28l5 5 9-10" stroke-linecap="round"/></svg>
+            Publication</a>
+          <a href="professor.html">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#E60000" stroke-width="2.2" stroke-linecap="round"><circle cx="21" cy="15" r="7"/><path d="M8 40c0-8 6-13 13-13 3 0 5 .7 7 2"/><path d="M28 36l5 5 9-10"/></svg>
+            People</a>
+        </div>
+        <a class="contact" href="join.html"><b>CONTACT US</b><span>관심있는 학생은 연락바랍니다</span></a>
+      </div>
+    </div>
+  </div>
+</main>
+<footer id="footer"></footer>
+<script src="assets/papers.js"></script>
+<script src="assets/site.js"></script>
+<script>
+document.getElementById("rcards").innerHTML = TOPICS.map(function(t){
+  return '<a class="rcard" href="research.html#'+t.id+'"><div class="img"><img src="'+t.img+'" alt="'+t.ko+'"></div>'
+    + '<div class="body"><div class="en">'+t.label+(t.status==="Future"?'<span class="new">NEW</span>':'')+'</div>'
+    + '<h3>'+t.ko+'&nbsp;<span class="arr">&rarr;</span></h3><p>'+t.short+'</p></div></a>';
+}).join("");
+document.getElementById("picture").innerHTML = ALBUMS.slice(0,3).map(function(a){ return '<a href="photos.html#'+a.id+'"><img src="'+a.photos[0]+'" alt="'+a.t+'"><span>'+a.t+'<em>'+a.d+'</em></span></a>'; }).join("");
+document.getElementById("notice").innerHTML = NEWS.slice(0,5).map(function(n){
+  return '<li><a href="'+n.href+'">'+(n.chip?'<span class="chip">'+n.chip+'</span>':'')+n.t+'</a><span class="d">'+n.d+'</span></li>';
+}).join("");
+document.querySelector(".tabs").addEventListener("click", function(e){
+  var k = e.target.getAttribute && e.target.getAttribute("data-tab"); if (!k) return;
+  this.querySelector(".plus").href = k==="picture" ? "photos.html" : "notice.html";
+  [].forEach.call(this.querySelectorAll("button"), function(b){ b.classList.toggle("on", b===e.target); });
+  document.getElementById("notice").hidden = k!=="notice";
+  document.getElementById("picture").hidden = k!=="picture";
+});
+</script>
+</body>
+</html>

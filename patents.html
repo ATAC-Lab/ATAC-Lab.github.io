@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patents | ATAC Lab</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside id="sidebar"></aside>
+<main>
+  <div class="wrap">
+    <div class="crumb">HOME › Patents</div>
+    <h1 class="page">Patents</h1>
+    <p class="lead">훈증제 약해 저감, 저항성 해충 진단 등 연구 성과를 바탕으로 한 특허입니다. (출처: 특허정보검색서비스 KIPRIS)</p>
+    <div class="stats" id="pstats"></div>
+    <h2 class="sec">등록 특허 Registered</h2>
+    <ol class="patents" id="reg"></ol>
+    <h2 class="sec">심사 중 Pending</h2>
+    <ol class="patents" id="pend"></ol>
+  </div>
+</main>
+<footer id="footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+function pHTML(p){
+  var num = p.status==="registered"
+    ? '<span><b>등록</b> 제'+p.reg+'호 ('+p.regDate+')</span>'
+    : '<span><b>공개</b> '+p.pub+' ('+p.pubDate+')</span>';
+  return '<li class="pat"><span class="pbadge '+p.status+'">'+(p.status==="registered"?'등록':'심사 중')+'</span><div>'
+    + '<div class="ptitle">'+p.ko+'</div>'+(p.en?'<div class="pen2">'+p.en+'</div>':'')
+    + '<div class="pmeta">'+num+'<span><b>출원</b> '+p.app+' ('+p.appDate+')</span><span><b>출원인</b> '+p.applicant+'</span></div>'
+    + '<div class="pinv">발명자: '+p.inventors.replace('김경남','<b>김경남</b>')+'</div></div></li>';
+}
+var reg = PATENTS.filter(function(p){return p.status==="registered";}), pend = PATENTS.filter(function(p){return p.status==="pending";});
+document.getElementById("pstats").innerHTML = '<div><b>'+reg.length+'</b><span>등록 특허</span></div><div><b>'+pend.length+'</b><span>심사 중 출원</span></div><div><b>'+PATENTS.length+'</b><span>전체</span></div>';
+document.getElementById("reg").innerHTML = reg.map(pHTML).join("");
+document.getElementById("pend").innerHTML = pend.map(pHTML).join("");
+</script>
+</body>
+</html>
