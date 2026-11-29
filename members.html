@@ -27,9 +27,8 @@ document.getElementById("members").innerHTML = groups.map(function(g){
     var ini = m.en ? m.en.replace(/^Dr\.\s*/,'').split(' ').map(function(s){return s[0];}).join('') : m.ko.slice(-2);
     return '<div class="pcard"'+(m.id?' id="'+m.id+'"':'')+'><div class="pphoto"><img src="assets/img/'+m.photo+'" alt="'+m.ko+'" onerror="this.outerHTML=\'<div class=&quot;pph&quot;>'+ini+'</div>\'"></div>'
       + '<div class="pbody"><div class="prole">'+m.role+'</div>'
-      + '<h3>'+m.ko+'</h3><div class="pen">'+(m.en||'&nbsp;')+'</div>'+(m.degree?'<div class="pdeg">'+m.degree+'</div>':'')
+      + '<h3>'+m.ko+'</h3><div class="pen">'+(m.en||'&nbsp;')+'</div>'+(m.degree||m.researchgate?'<div class="pdegree">'+(m.degree?'<span class="pdeg">'+m.degree+'</span>':'')+(m.researchgate?'<a class="pdeg-profile" href="'+m.researchgate+'" target="_blank" rel="noopener">ResearchGate</a>':'')+'</div>':'')
       + '<div class="ptopic">'+(m.topics.length?m.topics.join(' · '):'<span class="pmute">소개를 준비하고 있습니다.</span>')+'</div>'
-      + (m.researchgate?'<a class="mrg" href="'+m.researchgate+'" target="_blank" rel="noopener">researchgate.profile</a>':'')
       + '<div class="pfoot">'+(m.since?'<span class="psince">Since '+m.since+'</span>':'') + (m.email?'<a class="pmail" href="mailto:'+m.email+'">'+m.email+'</a>':'')+'</div>'
       + '</div></div>';
   }).join('') + '</div>';
