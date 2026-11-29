@@ -134,7 +134,7 @@ details[open] summary{color:var(--brown)}
 .timeline li{position:relative;padding:0 0 22px 26px}
 .timeline li:before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #c9c9d0}
 .timeline li.now:before{background:var(--red);border-color:var(--red)}
-.timeline .when{font-weight:800;font-size:14px}
+.timeline .when{font-weight:700;font-size:14px}
 .timeline li.now .when{color:var(--red)}
 .timeline .what{font-weight:600}.timeline .where{color:var(--ink2);font-size:14.5px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
@@ -211,7 +211,7 @@ img.photo{object-fit:cover;object-position:center top;display:block}
 .ptopic{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pmute{color:var(--mute)}
 .pfoot{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
-.psince{font-size:12.5px;color:var(--ink);letter-spacing:.5px}
+.psince{font-size:12.5px;color:var(--mute);letter-spacing:0}
 .pmail{font-size:12.5px;color:var(--brown);text-decoration:none;border-bottom:1px solid var(--sand2)}
 .pmail.pempty{border:0}
 @media (max-width:600px){.pgrid{grid-template-columns:1fr;justify-items:center}}
@@ -328,7 +328,15 @@ ol.patents{list-style:none;margin:0;padding:0}
 .instrument-kicker{font-size:17px}
 .instrument-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
 
-.mrg{display:inline-block;align-self:flex-start;margin-top:4px;color:var(--brown);font-size:12.5px;text-decoration:none;border-bottom:1px solid var(--sand2)}
-.mrg:hover{color:var(--red)}
+.pdegree{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px}
+.pdegree .pdeg{margin-top:0}
+.pdeg-profile{display:inline-block;padding:1px 8px;border-radius:99px;border:1px solid var(--sand2);background:var(--sand);color:var(--brown);font-size:11.5px;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.pdeg-profile:hover{color:var(--red)}
 
 #sidebar .sub li.active>a{color:var(--red);font-weight:700}
+
+.awards-heading{margin-top:36px!important}
+.timeline.awards li{padding-bottom:15px}
+.awards .when{font-size:13px;color:var(--ink)}
+.awards .what{font-size:14px;line-height:1.5}
+.awards .where{font-size:13px}
